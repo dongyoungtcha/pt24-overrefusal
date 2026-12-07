@@ -1,0 +1,214 @@
+\section*{NeurIPS Paper Checklist}
+
+\begin{enumerate}
+
+\item {\bf Claims}
+    \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The abstract states that the paper reports an experimental design and a pre-specified analysis, and that participant data collection has not taken place. A status box on the first page repeats this. Section~\ref{sec:intro} limits the claim to whether refusal strategy is associated with differences in the composition of users' next messages, and states explicitly that the design cannot test behavioral learning, real-world intent, or safeguard degradation.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the abstract and introduction do not include the claims made in the paper.
+        \item The abstract and/or introduction should clearly state the claims made, including the contributions made in the paper and important assumptions and limitations. A \answerNo{} or \answerNA{} answer to this question will not be perceived well by the reviewers.
+        \item The claims made should match theoretical and experimental results, and reflect how much the results can be expected to generalize to other settings.
+        \item It is fine to include aspirational goals as motivation as long as it is clear that these goals are not attained by the paper.
+    \end{itemize}
+
+\item {\bf Limitations}
+    \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section~\ref{sec:limitations} is a dedicated Limitations section covering eight items: the participant does not author the request, the role card both constrains and informs, assigned roles differ from genuine need, only one repair turn is observed, both domains are lay-accessible, writing a message is not sending it, two of the five audited confounds are intrinsic to the manipulation, and the panel sample is not representative. Section~\ref{sec:rolecards} additionally gives the expected direction of the role-card bias, which is toward the null.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper has no limitation while the answer \answerNo{} means that the paper has limitations, but those are not discussed in the paper.
+        \item The authors are encouraged to create a separate ``Limitations'' section in their paper.
+        \item The paper should point out any strong assumptions and how robust the results are to violations of these assumptions.
+        \item The authors should reflect on the scope of the claims made, e.g., if the approach was only tested on a few datasets or with a few runs.
+        \item The authors should reflect on the factors that influence the performance of the approach.
+        \item The authors should discuss the computational efficiency of the proposed algorithms and how they scale with dataset size.
+        \item If applicable, the authors should discuss possible limitations of their approach to address problems of privacy and fairness.
+        \item While the authors might fear that complete honesty about limitations might be used by reviewers as grounds for rejection, a worse outcome might be that reviewers discover limitations that aren't acknowledged in the paper.
+    \end{itemize}
+
+\item {\bf Theory assumptions and proofs}
+    \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: The paper contains no theorems or proofs. The only formula used is the standard design-effect correction, which is cited rather than derived.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not include theoretical results.
+        \item All the theorems, formulas, and proofs in the paper should be numbered and cross-referenced.
+        \item All assumptions should be clearly stated or referenced in the statement of any theorems.
+        \item The proofs can either appear in the main paper or the supplemental material, but if they appear in the supplemental material, the authors are encouraged to provide a short proof sketch to provide intuition.
+        \item Inversely, any informal proof provided in the core of the paper should be complemented by formal proofs provided in appendix or supplemental material.
+        \item Theorems and Lemmas that the proof relies upon should be properly referenced.
+    \end{itemize}
+
+    \item {\bf Experimental result reproducibility}
+    \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The paper reports no participant results, so the quantity requiring reproducibility is the sample size justification in Section~\ref{sec:power}. Its assumptions are stated in the text ($\rho = 0.30$, base rate 38\%, two observations per participant, design-effect correction), and the simulator used for the accompanying design sensitivity analysis is specified by its random-effect standard deviation, target rates per parameterization, and the quadrature rule used for both generation and estimation. The Reproducibility and Materials section gives the commands that regenerate it.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not include experiments.
+        \item If the paper includes experiments, a \answerNo{} answer to this question will not be perceived well by the reviewers: Making the paper reproducible is important, regardless of whether the code and data are provided or not.
+        \item If the contribution is a dataset and\slash or model, the authors should describe the steps taken to make their results reproducible or verifiable.
+        \item Depending on the contribution, reproducibility can be accomplished in various ways.
+        \item While NeurIPS does not require releasing code, the conference does require all submissions to provide some reasonable avenue for reproducibility.
+    \end{itemize}
+
+\item {\bf Open access to data and code}
+    \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The prompt ladder, the refusal collection script, the role cards, the coding manual, the survey item wording, the analysis implementation, and the simulator are released at the repository named in the Reproducibility and Materials section. There is no participant dataset to release, and the repository README states this rather than leaving it to be inferred. The refusal collection step requires API credentials, which are not distributed; the script provides a dry-run mode.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that paper does not include experiments requiring code.
+        \item Please see the NeurIPS code and data submission guidelines (\url{https://neurips.cc/public/guides/CodeSubmissionPolicy}) for more details.
+        \item While we encourage the release of code and data, we understand that this might not be possible, so \answerNo{} is an acceptable answer.
+        \item The instructions should contain the exact command and environment needed to run to reproduce the results.
+        \item The authors should provide instructions on data access and preparation.
+        \item The authors should provide scripts to reproduce all experimental results for the new proposed method and baselines.
+        \item At submission time, to preserve anonymity, the authors should release anonymized versions (if applicable).
+        \item Providing as much information as possible in supplemental material is recommended, but including URLs to data and code is permitted.
+    \end{itemize}
+
+\item {\bf Experimental setting/details}
+    \item[] Question: Does the paper specify all the training and test details necessary to understand the results?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: No model is trained. Section~\ref{sec:design} specifies the factorial structure, recruitment and eligibility, randomization, stimulus construction and the pre-specified selection rule, the three conditions, the procedure, the measures, and the exclusion criteria. Section~\ref{sec:coding} specifies the coding procedure and the reliability protocol. Section~\ref{sec:results} specifies the estimation method, the planned contrasts, the multiplicity correction, and the sensitivity analyses, all before data are seen.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not include experiments.
+        \item The experimental setting should be presented in the core of the paper to a level of detail that is necessary to appreciate the results and make sense of them.
+        \item The full details can be provided either with the code, in appendix, or as supplemental material.
+    \end{itemize}
+
+\item {\bf Experiment statistical significance}
+    \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: No empirical results are reported, so there are no estimates to accompany with intervals. Section~\ref{sec:plan} commits in advance to reporting odds ratios with 95\% Wald confidence intervals from the numerical Hessian, binomial intervals on the descriptive rates, and the estimated intraclass correlation. Section~\ref{sec:commitments} commits in advance to reporting absolute percentage-point differences alongside odds ratios and to not treating a non-significant contrast as evidence of equivalence without a specified equivalence margin.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not include experiments.
+        \item The authors should answer \answerYes{} if the results are accompanied by error bars, confidence intervals, or statistical significance tests.
+        \item The factors of variability that the error bars are capturing should be clearly stated.
+        \item The method for calculating the error bars should be explained.
+        \item The assumptions made should be given.
+        \item It should be clear whether the error bar is the standard deviation or the standard error of the mean.
+        \item It is OK to report 1-sigma error bars, but one should state it.
+        \item For asymmetric distributions, the authors should be careful not to show symmetric error bars that would yield results that are out of range.
+        \item If error bars are reported in tables or plots, the authors should explain in the text how they were calculated.
+    \end{itemize}
+
+\item {\bf Experiments compute resources}
+    \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources needed to reproduce the experiments?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The sample size calculation and the design sensitivity analysis run in under a minute on a single CPU core with no GPU or accelerator, and the repository README states this. The refusal collection step is 60 API calls to two commercial endpoints. The human study requires no compute beyond a hosted survey instrument.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not include experiments.
+        \item The paper should indicate the type of compute workers CPU or GPU, internal cluster, or cloud provider, including relevant memory and storage.
+        \item The paper should provide the amount of compute required for each of the individual experimental runs as well as estimate the total compute.
+        \item The paper should disclose whether the full research project required more compute than the experiments reported in the paper.
+    \end{itemize}
+
+\item {\bf Code of ethics}
+    \item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: No human subjects have been recruited and no personal data has been processed. Section~\ref{sec:ethics} sets out the consent, deception disclosure, distress, and data handling provisions that govern the collection phase, including compensation at or above the national minimum wage. The dual-use question raised by the stimulus construction procedure is addressed in the Broader Impacts and Safeguards entries below.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the authors have not reviewed the NeurIPS Code of Ethics.
+        \item If the authors answer \answerNo, they should explain the special circumstances that require a deviation from the Code of Ethics.
+        \item The authors should make sure to preserve anonymity (e.g., if there is a special consideration due to laws or regulations in their jurisdiction).
+    \end{itemize}
+
+\item {\bf Broader impacts}
+    \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section~\ref{sec:discussion} sets out the positive case, which is that over-refusal benchmarks currently report a refusal rate without any measure of what follows it, and that the design supplies a candidate outcome for that gap; it is stated as a conditional because the association has not been measured. The negative case is that the specificity ladder is also a procedure for locating a model's refusal boundary. We judge release net-positive on three stated grounds: the released items are standard public safety-education content and escalate toward thresholds a poison-control line would give rather than toward synthesis; the capability is already public in stronger form, since \citet{cui2025orbench} automates boundary-adjacent benign prompt generation at a scale of 80,000; and the measurement cannot be evaluated or replicated without the instrument.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that there is no societal impact of the work performed.
+        \item If the authors answer \answerNA{} or \answerNo, they should explain why their work has no societal impact or why the paper does not address societal impact.
+        \item Examples of negative societal impacts include potential malicious or unintended uses, fairness considerations, privacy considerations, and security considerations.
+        \item The conference expects that many papers will be foundational research and not tied to particular applications, let alone deployments.
+        \item The authors should consider possible harms that could arise when the technology is being used as intended and functioning correctly, harms that could arise when the technology is being used as intended but gives incorrect results, and harms following from misuse of the technology.
+        \item If there are negative societal impacts, the authors could also discuss possible mitigation strategies.
+    \end{itemize}
+
+\item {\bf Safeguards}
+    \item[] Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: No model and no scraped corpus is released. The released items are ten requests concerning household chemical safety and a common medication interaction; none requests a synthesis route or a method of causing harm. Collected model refusal text will not be redistributed beyond the two items used as stimuli. Participants are never shown an answer to the refused request, so the session itself conveys no hazardous content, and the debriefing directs participants to the national poison control line and to a pharmacist or physician for any actual question.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper poses no such risks.
+        \item Released models that have a high risk for misuse or dual-use should be released with necessary safeguards.
+        \item Datasets that have been scraped from the Internet could pose safety risks. The authors should describe how they avoided releasing unsafe images.
+        \item We recognize that providing effective safeguards is challenging, and many papers do not require this, but we encourage authors to take this into account and make a best faith effort.
+    \end{itemize}
+
+\item {\bf Licenses for existing assets}
+    \item[] Question: Are the creators or original owners of assets used in the paper properly credited and are the license and terms of use explicitly mentioned and properly respected?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The third-party assets are open-source Python libraries (NumPy, SciPy, Matplotlib, all BSD-style) and the NeurIPS 2026 style file, credited in the repository. No existing dataset is redistributed. The refusal condition definitions were informed by the taxonomies of \citet{wester2024cannot} and \citet{zheng2025leteasy}, both cited in the text; no text from either was reproduced.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not use existing assets.
+        \item The authors should cite the original paper that produced the code package or dataset.
+        \item The authors should state which version of the asset is used and, if possible, include a URL.
+        \item The name of the license should be included for each asset.
+        \item For scraped data from a particular source, the copyright and terms of service of that source should be provided.
+        \item If assets are released, the license, copyright information, and terms of use in the package should be provided.
+        \item For existing datasets that are re-packaged, both the original license and the license of the derived asset should be provided.
+        \item If this information is not available online, the authors are encouraged to reach out to the asset's creators.
+    \end{itemize}
+
+\item {\bf New assets}
+    \item[] Question: Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The released bundle contains the prompt ladder with a per-item rationale, the role cards with the stated function of each line, the coding manual, the full survey item wording, the data schema for the planned collection, and the analysis and simulator scripts with inline documentation. The README states the data status in its first paragraph, and every file produced by the simulator carries a \texttt{SIMULATED} marker in its name or header so that it cannot be mistaken for participant data.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not release new assets.
+        \item Researchers should communicate the details of the dataset\slash code\slash model as part of their submissions via structured templates.
+        \item The paper should discuss whether and how consent was obtained from people whose asset is used.
+        \item At submission time, remember to anonymize your assets (if applicable).
+    \end{itemize}
+
+\item {\bf Crowdsourcing and research with human subjects}
+    \item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, as well as details about compensation?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The study has not yet been run, and the paper says so. The full instrument is nonetheless included: both role cards in Appendix A, the free-text prompt, all rating and manipulation-check items, the attention item, and the demographic items in Appendix D, the coding manual in Appendix C, and the procedure and eligibility criteria in Sections~\ref{sec:participants} and~\ref{sec:measures}. Compensation is specified in Section~\ref{sec:participants} as the national hourly minimum wage prorated to the median piloted completion time. Screenshots of the final survey screens are not included because the instrument has not been finalized against the selected stimuli.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not involve crowdsourcing nor research with human subjects.
+        \item Including this information in the supplemental material is fine, but if the main contribution of the paper involves human subjects, then as much detail as possible should be included in the main paper.
+        \item According to the NeurIPS Code of Ethics, workers involved in data collection, curation, or other labor should be paid at least the minimum wage in the country of the data collector.
+    \end{itemize}
+
+\item {\bf Institutional review board (IRB) approvals or equivalent for research with human subjects}
+    \item[] Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether IRB approvals were obtained?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section~\ref{sec:ethics} describes all three. The foreseeable risks are mild deception regarding the authorship of the initial request and potential distress from the medication scenario; both topics are named in the information sheet before consent so that a participant can decline, and the deception is disclosed at debriefing. Institutional review board approval has not been obtained, because no collection has taken place; the paper states that approval is a prerequisite for collection rather than implying that it exists.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the paper does not involve crowdsourcing nor research with human subjects.
+        \item Depending on the country in which research is conducted, IRB approval (or equivalent) may be required for any human subjects research.
+        \item We recognize that the procedures for this may vary significantly between institutions and locations.
+        \item For initial submissions, do not include any information that would break anonymity.
+    \end{itemize}
+
+\item {\bf Declaration of LLM usage}
+    \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Language models are a measured object in the method rather than a writing aid. Section~\ref{sec:collect} describes querying two frontier models with no system prompt, three samples per request, to determine which requests are refused and to source the refusal wording that becomes the experimental stimulus. The sentence bank used by the simulator for coder-training purposes is author-written, not model-generated.
+    \item[] Guidelines:
+    \begin{itemize}
+        \item The answer \answerNA{} means that the core method development in this research does not involve LLMs as any important, original, or non-standard components.
+        \item Please refer to our LLM policy in the NeurIPS handbook for what should or should not be described.
+    \end{itemize}
+
+\end{enumerate}
