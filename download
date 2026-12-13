@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+data/responses.csv
+collection/*responses.jsonl
+collection/*coding_sheet.csv
+collection/*refusal_table.md
+results.md
+*.aux
+*.log
+*.out
